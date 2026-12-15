@@ -1,0 +1,14 @@
+﻿@model CandidateViewModel
+@{
+    ViewData["Title"] = "Modifier le candidat";
+}
+
+<h3 class="page-title mb-4">Modifier le candidat</h3>
+
+<div class="content-card">
+    <partial name="_CandidateForm" model="Model" />
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

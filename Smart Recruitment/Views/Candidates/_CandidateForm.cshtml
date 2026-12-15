@@ -1,0 +1,55 @@
+﻿@model CandidateViewModel
+
+<form method="post" enctype="multipart/form-data" novalidate>
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="FullName" class="form-label"></label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" type="email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Phone" class="form-label">Téléphone</label>
+            <input asp-for="Phone" class="form-control" />
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Experience" class="form-label">Expérience (années)</label>
+            <input asp-for="Experience" type="number" min="0" max="50" class="form-control" />
+            <span asp-validation-for="Experience" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Skills" class="form-label"></label>
+            <input asp-for="Skills" class="form-control" placeholder="C#, SQL, React, Python..." />
+            <div class="form-text">Séparez les compétences par des virgules.</div>
+        </div>
+        <div class="col-12">
+            <label asp-for="Education" class="form-label">Formation</label>
+            <input asp-for="Education" class="form-control" />
+            <span asp-validation-for="Education" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="ResumeFile" class="form-label">CV (PDF, DOC, DOCX - max 5 Mo)</label>
+            <input asp-for="ResumeFile" type="file" class="form-control" accept=".pdf,.doc,.docx" />
+            <span asp-validation-for="ResumeFile" class="text-danger"></span>
+            @if (!string.IsNullOrEmpty(Model.ResumePath))
+            {
+                <div class="form-text">
+                    CV actuel : <a href="@Model.ResumePath" target="_blank">ouvrir</a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Enregistrer</button>
+        <a asp-controller="Candidates" asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+    </div>
+</form>

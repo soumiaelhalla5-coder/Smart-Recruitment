@@ -1,0 +1,58 @@
+﻿@model IEnumerable<Job>
+@{
+    ViewData["Title"] = "Offres d'emploi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="page-title m-0">Offres d'emploi</h3>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nouvelle offre</a>
+</div>
+
+<div class="content-card">
+    @if (!Model.Any())
+    {
+        <p class="text-muted mb-0">Aucune offre pour le moment.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Titre</th>
+                        <th>Département</th>
+                        <th>Lieu</th>
+                        <th>Contrat</th>
+                        <th>Candidatures</th>
+                        <th>Statut</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var j in Model)
+                    {
+                        <tr>
+                            <td><strong>@j.Title</strong></td>
+                            <td>@j.Department</td>
+                            <td>@j.Location</td>
+                            <td>@j.ContractType</td>
+                            <td>@j.Applications.Count</td>
+                            <td>
+                                <span class="badge @(j.Status == "Open" ? "bg-success" : "bg-secondary")">
+                                    @(j.Status == "Open" ? "Ouverte" : "Fermée")
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Edit" asp-route-id="@j.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                                <form asp-action="Delete" asp-route-id="@j.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('Supprimer cette offre ?');">
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

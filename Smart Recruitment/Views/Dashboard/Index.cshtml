@@ -1,0 +1,85 @@
+﻿@model SmartRecruitment.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Overview";
+}
+
+<h3 class="page-title mb-4">Tableau de bord</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon purple"><i class="bi bi-people"></i></div>
+            <p>Candidats</p>
+            <h3>@Model.TotalCandidates</h3>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon blue"><i class="bi bi-briefcase"></i></div>
+            <p>Offres d'emploi</p>
+            <h3>@Model.TotalJobs</h3>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon green"><i class="bi bi-file-earmark-text"></i></div>
+            <p>Candidatures</p>
+            <h3>@Model.TotalApplications</h3>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon orange"><i class="bi bi-calendar-check"></i></div>
+            <p>Entretiens</p>
+            <h3>@Model.TotalInterviews</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-8">
+        <div class="content-card">
+            <h5>Top candidats</h5>
+            @if (!Model.TopCandidates.Any())
+            {
+                <p class="text-muted mt-3">Aucun candidat pour le moment.</p>
+            }
+            else
+            {
+                <table class="table mt-3">
+                    <thead><tr><th>Nom</th><th>Poste</th><th>Score IA</th></tr></thead>
+                    <tbody>
+                    @foreach (var c in Model.TopCandidates)
+                    {
+                        <tr>
+                            <td>@c.FullName</td>
+                            <td>@c.JobTitle</td>
+                            <td><span class="badge bg-success">@c.MatchScore.ToString("0")%</span></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="content-card">
+            <h5>AI Matching</h5>
+            <div class="matching-icon"><i class="bi bi-cpu"></i></div>
+            <p class="text-center mb-1">Score moyen</p>
+            <h3 class="text-center">@Model.AverageMatchScore.ToString("0.#")%</h3>
+            <p class="text-center text-muted">@Model.ExcellentMatches excellents matchs</p>
+        </div>
+    </div>
+</div>
+
+<div class="content-card">
+    <h5>Actions rapides</h5>
+    <div class="quick-actions">
+        <a class="quick-action" asp-controller="Candidates" asp-action="Create"><i class="bi bi-person-plus"></i> Ajouter un candidat</a>
+        <a class="quick-action" asp-controller="Jobs" asp-action="Index"><i class="bi bi-briefcase"></i> Voir les offres</a>
+        <a class="quick-action" asp-controller="Interviews" asp-action="Index"><i class="bi bi-calendar-plus"></i> Entretiens</a>
+        <a class="quick-action" asp-controller="Reports" asp-action="Index"><i class="bi bi-graph-up"></i> Rapports</a>
+    </div>
+</div>

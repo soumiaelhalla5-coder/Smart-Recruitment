@@ -1,0 +1,55 @@
+﻿@model Job
+
+<form method="post" novalidate>
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="Title" class="form-label">Titre du poste</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Department" class="form-label">Département</label>
+            <input asp-for="Department" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Location" class="form-label">Lieu</label>
+            <input asp-for="Location" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="ContractType" class="form-label">Contrat</label>
+            <select asp-for="ContractType" class="form-select">
+                <option>CDI</option>
+                <option>CDD</option>
+                <option>Stage</option>
+                <option>Freelance</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="MinExperience" class="form-label">Expérience min. (années)</label>
+            <input asp-for="MinExperience" type="number" min="0" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Status" class="form-label">Statut</label>
+            <select asp-for="Status" class="form-select">
+                <option value="Open">Ouverte</option>
+                <option value="Closed">Fermée</option>
+            </select>
+        </div>
+        <div class="col-12">
+            <label asp-for="RequiredSkills" class="form-label">Compétences requises</label>
+            <input asp-for="RequiredSkills" class="form-control" placeholder="C#, SQL, React..." />
+            <div class="form-text">Séparez par des virgules : elles servent au calcul du score IA.</div>
+        </div>
+        <div class="col-12">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" rows="5" class="form-control"></textarea>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Enregistrer</button>
+        <a asp-controller="Jobs" asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+    </div>
+</form>

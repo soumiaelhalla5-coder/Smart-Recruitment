@@ -1,0 +1,59 @@
+﻿@model CandidateViewModel
+@{
+    Layout = "_PublicLayout";
+    var job = (Job)ViewBag.Job;
+    ViewData["Title"] = "Postuler";
+}
+
+<h3 class="page-title mb-1">Postuler : @job.Title</h3>
+<p class="text-muted mb-4">@job.Department · @job.Location · @job.ContractType</p>
+
+<div class="content-card">
+    <form asp-action="Apply" asp-route-id="@job.Id" method="post" enctype="multipart/form-data" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="FullName" class="form-label"></label>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" type="email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Phone" class="form-label">Téléphone</label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Experience" class="form-label">Expérience (années)</label>
+                <input asp-for="Experience" type="number" min="0" max="50" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Skills" class="form-label"></label>
+                <input asp-for="Skills" class="form-control" placeholder="C#, SQL, React..." />
+            </div>
+            <div class="col-12">
+                <label asp-for="Education" class="form-label">Formation</label>
+                <input asp-for="Education" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="ResumeFile" class="form-label">CV (PDF, DOC, DOCX - max 5 Mo)</label>
+                <input asp-for="ResumeFile" type="file" class="form-control" accept=".pdf,.doc,.docx" />
+                <span asp-validation-for="ResumeFile" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i> Envoyer ma candidature</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

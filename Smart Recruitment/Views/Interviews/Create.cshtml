@@ -1,0 +1,44 @@
+﻿@model Interview
+@{
+    ViewData["Title"] = "Planifier un entretien";
+}
+
+<h3 class="page-title mb-4">Planifier un entretien</h3>
+
+<div class="content-card">
+    <form asp-action="Create" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="ApplicationId" class="form-label">Candidature</label>
+                <select asp-for="ApplicationId" asp-items="(SelectList)ViewBag.Applications" class="form-select">
+                    <option value="">-- Choisir --</option>
+                </select>
+                <span asp-validation-for="ApplicationId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="InterviewDate" class="form-label">Date et heure</label>
+                <input asp-for="InterviewDate" type="datetime-local" class="form-control" />
+                <span asp-validation-for="InterviewDate" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Location" class="form-label">Lieu / lien visio</label>
+                <input asp-for="Location" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Notes" class="form-label"></label>
+                <textarea asp-for="Notes" rows="4" class="form-control"></textarea>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Planifier</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
